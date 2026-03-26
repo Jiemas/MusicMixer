@@ -1,0 +1,23 @@
+# Ignore Gradle project-specific cache directory
+.gradle
+
+# Ignore Gradle build output directory
+build
+
+# Ignore Kotlin plugin data
+.kotlin
+
+# Ignore JavaScript modules
+node_modules
+
+# Ignore test output directory
+testJson
+
+# Ignore Json files
+*.json
+
+# Ignore txt files
+*.txt
+
+# Ignore gradle directory
+gradle
