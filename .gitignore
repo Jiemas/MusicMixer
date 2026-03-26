@@ -21,3 +21,6 @@ testJson
 
 # Ignore gradle directory
 gradle
+
+# Ignore 
+*.onnx
