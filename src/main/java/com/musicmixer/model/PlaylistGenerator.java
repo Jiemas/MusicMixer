@@ -16,9 +16,9 @@ public class PlaylistGenerator {
     private HashMap<String, Integer> blacklistedArtists = new HashMap<>();
     private List<String> blacklistedWords = new ArrayList<>();
     private HashMap<String, Integer> songIds = new HashMap<>();    
-    private String startingMix;
+    // private String startingMix;
 
-    private List<Song> playlistSongs = new ArrayList<>();
+    // private List<Song> playlistSongs = new ArrayList<>();
 
     private List<Video> playlistVideos = new ArrayList<>();
 

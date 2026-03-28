@@ -57,6 +57,9 @@ public class PlaylistElement {
         public String getVideoOwnerChannelId() {
             return videoOwnerChannelId;
         }
+        public Thumbnails getThumbnails() {
+            return thumbnails;
+        }
     }
 
     public static class ResourceId {
@@ -69,12 +72,30 @@ public class PlaylistElement {
         public ThumbnailInfo high;
         public ThumbnailInfo medium;
         public ThumbnailInfo standard;
+
+        public ThumbnailInfo getHigh() {
+            return high;
+        }
+        public ThumbnailInfo getDefaultThumbnail() {
+            return defaultThumbnail;
+        }
     }
 
     public static class ThumbnailInfo {
-        public Long height;
-        public Long width;
-        public String url;
+        private Long height;
+        private Long width;
+        private String url;
+
+        public Long getHeight() {
+            return height;
+        }
+        public Long getWidth() {
+            return width;
+        }
+        public String getUrl() {
+            return url;
+        }
+    
     }
 
     public static class TimeInfo {

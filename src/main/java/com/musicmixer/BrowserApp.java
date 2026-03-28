@@ -3,17 +3,19 @@ package com.musicmixer;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.layout.VBox;
+// import javafx.scene.control.Button;
+// import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import javafx.scene.Parent;
 
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+// import javafx.scene.image.Image;
+// import javafx.scene.image.ImageView;
 
 import java.io.IOException;
 import java.net.URL;
+
+import com.musicmixer.controller.MainViewController;
 
 public class BrowserApp extends Application {
 

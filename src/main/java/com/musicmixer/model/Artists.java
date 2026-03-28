@@ -1,6 +1,6 @@
 package com.musicmixer.model;
 
-import java.util.List;
+// import java.util.List;
 import java.util.HashMap;
 
 public class Artists {

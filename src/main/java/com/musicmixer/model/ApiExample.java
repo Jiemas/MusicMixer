@@ -20,7 +20,7 @@ import com.google.api.client.json.JsonFactory;
 import com.google.api.client.json.jackson2.JacksonFactory;
 
 import com.google.api.services.youtube.YouTube;
-import com.google.api.services.youtube.YouTubeRequestInitializer;
+// import com.google.api.services.youtube.YouTubeRequestInitializer;
 import com.google.api.services.youtube.model.PlaylistItem;
 import com.google.api.services.youtube.model.PlaylistItemListResponse;
 // import com.google.api.services.youtube.model.PlaylistListResponse;
@@ -48,7 +48,7 @@ import java.nio.file.Paths;
 
 
 public class ApiExample {
-    private static final String CLIENT_SECRETS= "client_secret.json";
+    private static final String CLIENT_SECRETS= "/client_secret.json";
     private static final Collection<String> SCOPES =
         Arrays.asList("https://www.googleapis.com/auth/youtube.readonly");
 
@@ -64,6 +64,10 @@ public class ApiExample {
     public static Credential authorize(final NetHttpTransport httpTransport) throws IOException {
         // Load client secrets.
         InputStream in = ApiExample.class.getResourceAsStream(CLIENT_SECRETS);
+        if (in == null) {
+            throw new RuntimeException("credentials.json not found");
+        }
+
         GoogleClientSecrets clientSecrets =
           GoogleClientSecrets.load(JSON_FACTORY, new InputStreamReader(in));
         // Build flow and trigger user authorization request.
@@ -86,26 +90,6 @@ public class ApiExample {
         Credential credential = authorize(httpTransport);
         return new YouTube.Builder(httpTransport, JSON_FACTORY, credential)
             .setApplicationName(APPLICATION_NAME)
-            .build();
-    }
-
-    /**
-     * Build and return an unauthorized API client service.
-     *
-     * @return an unauthorized API client service
-     * @throws GeneralSecurityException, IOException
-     */
-    public static YouTube getServiceUnauthorized() throws GeneralSecurityException, IOException {
-final NetHttpTransport httpTransport = GoogleNetHttpTransport.newTrustedTransport();
-        
-        // TODO REMEMBER TO MOVE THIS, JUST FOR TESTING PURPOSES!!!!
-        String myApiKey = "AIzaSyBmcgwzy-WdAiAEl2e_2dF9sR4zVsvhdRA"; 
-
-        // 1. Pass a blank initializer (request -> {}) instead of a Credential
-        return new YouTube.Builder(httpTransport, JSON_FACTORY, request -> {})
-            .setApplicationName(APPLICATION_NAME)
-            // 2. Automatically attach the API key to every outgoing request
-            .setYouTubeRequestInitializer(new YouTubeRequestInitializer(myApiKey))
             .build();
     }
 
@@ -146,11 +130,11 @@ final NetHttpTransport httpTransport = GoogleNetHttpTransport.newTrustedTranspor
         return playlistVideos;
     }
 
-    private static <T> T loadObjFromJsonFile(String fileName, Class<T> clazz) throws IOException {
+    public static <T> T loadObjFromJsonFile(String fileName, Class<T> clazz) throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
         return objectMapper.readValue(new File(fileName), clazz);
     }
-    private static <T> T loadObjFromJsonFile(String fileName, TypeReference<T> typeRef) throws IOException {
+    public static <T> T loadObjFromJsonFile(String fileName, TypeReference<T> typeRef) throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
 
         try {
@@ -201,20 +185,20 @@ final NetHttpTransport httpTransport = GoogleNetHttpTransport.newTrustedTranspor
             // List<PlaylistElement> testPlaylist = loadObjFromJsonFile("testPlaylist6-" + i + ".json", new TypeReference<List<PlaylistElement>>() {});
             testMixes.processPlaylist(playlists.get(i), playlistIds[i], testVideos, testArtists, testEmbedder, testSongs);
         }
-        PlaylistGenerator testGenerator = new PlaylistGenerator();
-        HashMap<String, Integer> blacklistedArtists = new HashMap<>(Map.of("UCe82o8G7z0bFXI2U092nteA", 1));
-        HashMap<String, Integer> blacklistedSongs = new HashMap<>(Map.of("f807f88d-f566-4c3c-8ce5-0eebf0725132", 1));
-        List<String> blacklistedWords = new ArrayList<>(Arrays.asList("roblox", "forsaken", "stetson"));
-        testGenerator.setbalancedFlag(false);
-        testGenerator.setRandomizedFlag(true);
-        testGenerator.setArtistBlacklistFlag(true);
-        testGenerator.setSongBlacklistFlag(true);
-        testGenerator.setWordBlacklistFlag(true);
-        testGenerator.setBlacklistedArtists(blacklistedArtists);
-        testGenerator.setBlacklistedSongs(blacklistedSongs);
-        testGenerator.setBlacklistedWords(blacklistedWords);
+        // PlaylistGenerator testGenerator = new PlaylistGenerator();
+        // HashMap<String, Integer> blacklistedArtists = new HashMap<>(Map.of("UCe82o8G7z0bFXI2U092nteA", 1));
+        // HashMap<String, Integer> blacklistedSongs = new HashMap<>(Map.of("f807f88d-f566-4c3c-8ce5-0eebf0725132", 1));
+        // List<String> blacklistedWords = new ArrayList<>(Arrays.asList("roblox", "forsaken", "stetson"));
+        // testGenerator.setbalancedFlag(false);
+        // testGenerator.setRandomizedFlag(true);
+        // testGenerator.setArtistBlacklistFlag(true);
+        // testGenerator.setSongBlacklistFlag(true);
+        // testGenerator.setWordBlacklistFlag(true);
+        // testGenerator.setBlacklistedArtists(blacklistedArtists);
+        // testGenerator.setBlacklistedSongs(blacklistedSongs);
+        // testGenerator.setBlacklistedWords(blacklistedWords);
 
-        saveObjToJsonFile("testGenPlaylist6.json", testGenerator.generate(testMixes, testVideos, testSongs, playlistIds[0]));
+        // saveObjToJsonFile("testGenPlaylist6.json", testGenerator.generate(testMixes, testVideos, testSongs, playlistIds[0]));
 
 
 
@@ -253,7 +237,7 @@ final NetHttpTransport httpTransport = GoogleNetHttpTransport.newTrustedTranspor
         
 
         // saveObjToJsonFile("testMixes4.json", testMixes);
-        // saveObjToJsonFile("testVideos10.json", testVideos);
+        saveObjToJsonFile("testVideos11.json", testVideos);
         // saveObjToJsonFile("testSongs5.json", testSongs);
         // saveObjToJsonFile("testArtists6.json", testArtists);
 
